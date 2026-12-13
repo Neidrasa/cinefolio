@@ -54,5 +54,4 @@ Suggestions, rapports de bugs et propositions sont les bienvenus. Pour signaler 
 ## Données et licence
 
 Les données proviennent de TMDB et leur utilisation est soumise à ses conditions. Ce produit utilise l'API TMDB, mais n'est ni approuvé ni certifié par TMDB.
-
-Le dépôt ne précise pas encore de licence open source : sa visibilité publique ne constitue pas à elle seule une autorisation générale de réutilisation.
+Le code est distribué sous [licence MIT](LICENSE).

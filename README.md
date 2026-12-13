@@ -1,40 +1,38 @@
 # CineFolio
 
-API Java expérimentale pour découvrir des films grâce à [The Movie Database (TMDB)](https://www.themoviedb.org/). Ce dépôt est un prototype personnel et une base d'apprentissage, pas une application prête pour la production.
+Prototype personnel de découverte et de suivi de films, composé d'une démonstration web autonome et d'une API Java expérimentale.
 
-## Fonctionnalités
+## Essayer la démonstration
 
-- Découvrir les films, les plus populaires et les sorties récentes.
-- Rechercher par titre, genre ou plateforme disponible en France.
-- Parcourir les résultats par page, en français.
+[Ouvrir CineFolio](https://neidrasa.github.io/cinefolio/)
 
-## Technologies
+La démo propose un catalogue fixe de 12 films, la recherche par titre ou année, un filtre par genre et une liste personnelle enregistrée uniquement dans le navigateur. Elle fonctionne sans compte ni clé et **n'est pas reliée à l'API Java ou à TMDB**. Le stockage peut être effacé avec les données du navigateur.
 
-Java 17, Spring Boot 3.3, Maven et API TMDB. La version actuelle expose des routes HTTP ; aucune interface graphique n'est incluse.
+## API Java
 
-## Démarrage local
+L'API utilise Java 17, Spring Boot 3.3, Maven et [TMDB](https://www.themoviedb.org/). Elle permet de rechercher des films par titre, genre ou plateforme disponible en France et de parcourir les films populaires et récents.
 
-Installer un JDK 17 et obtenir un **API Read Access Token** auprès de TMDB. Définir la variable d'environnement ci-dessous sans jamais publier son jeton.
+### Démarrage local
 
-Sous PowerShell :
+Installer un JDK 17 et obtenir un API Read Access Token auprès de TMDB. Ne publiez jamais votre jeton.
+
+PowerShell :
 
 ```powershell
 $env:TMDB_API_TOKEN = "votre-jeton-tmdb"
 .\mvnw.cmd spring-boot:run
 ```
 
-Sous macOS ou Linux :
+macOS ou Linux :
 
 ```sh
 export TMDB_API_TOKEN="votre-jeton-tmdb"
 ./mvnw spring-boot:run
 ```
 
-L'API est disponible sur http://localhost:8080. Spring Security protège les routes par défaut : utiliser l'identifiant `user` et le mot de passe temporaire affiché dans les journaux au démarrage (authentification HTTP Basic). Cette configuration est destinée aux essais locaux.
+L'API écoute sur http://localhost:8080. La configuration Spring Security par défaut protège les routes : utiliser l'identifiant `user` et le mot de passe temporaire affiché au démarrage (authentification HTTP Basic). Elle est destinée aux essais locaux.
 
-## Routes GET
-
-| Route | Description |
+| Route GET | Description |
 | --- | --- |
 | `/movies?page=1` | Découvrir des films |
 | `/movies/title?title=Alien&page=1` | Rechercher par titre |
@@ -43,15 +41,10 @@ L'API est disponible sur http://localhost:8080. Spring Security protège les rou
 | `/movies/genres?genre=Action&page=1` | Rechercher par genre |
 | `/movies/providers?provider=Netflix&page=1` | Rechercher par plateforme en France |
 
-Les noms et la disponibilité dépendent des données TMDB.
+## État et contributions
 
-## État du projet et contributions
-
-La gestion des erreurs, la sécurité, les tests et la documentation peuvent être améliorés. Une interface utilisateur, une bibliothèque personnelle et les séries sont des idées à étudier, pas des fonctionnalités existantes.
-
-Suggestions, rapports de bugs et propositions sont les bienvenus. Pour signaler un problème, précisez votre environnement, les étapes de reproduction et le résultat attendu. Ne publiez pas de secrets ou de données personnelles.
+CineFolio est un prototype, pas une application prête pour la production. La gestion des erreurs, la sécurité, les tests et le raccordement de l'interface à l'API restent à améliorer. Les suggestions et signalements sont bienvenus via les issues. Précisez les étapes de reproduction et ne publiez pas de secrets.
 
 ## Données et licence
 
-Les données proviennent de TMDB et leur utilisation est soumise à ses conditions. Ce produit utilise l'API TMDB, mais n'est ni approuvé ni certifié par TMDB.
-Le code est distribué sous [licence MIT](LICENSE).
+L'API utilise les données de TMDB, soumises à ses conditions. Ce produit utilise l'API TMDB, mais n'est ni approuvé ni certifié par TMDB. La démonstration utilise une sélection locale indépendante. Le code est distribué sous [licence MIT](LICENSE).
